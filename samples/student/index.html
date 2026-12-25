@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Castellan | Final-year computer science student</title>
+<meta name="description" content="Three projects you can use right on the page: a library seat finder, an honest bus timetable and a plant watering planner.">
+<meta property="og:title" content="Mira Castellan, final-year computer science student">
+<meta property="og:description" content="Three projects you can use right on the page.">
+<meta name="theme-color" content="#cdc4ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1552'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff6a1a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="#main">Mira Castellan</a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="projects">
+    <div class="hello">
+      <h1>I build small tools for everyday annoyances</h1>
+      <p>I’m a final-year computer science student. Below are three projects. They all work, so have a go.</p>
+    </div>
+    <article class="seat" aria-labelledby="p1">
+      <div class="seat-side">
+        <h2 id="p1">Seat finder</h2>
+        <p>The library fills up by ten. This finds you a free seat that suits you, without walking three laps.</p>
+        <fieldset><legend>I need</legend>
+          <label class="opt"><input type="checkbox" value="window"><span>A window</span></label>
+          <label class="opt"><input type="checkbox" value="socket"><span>A socket</span></label>
+          <label class="opt"><input type="checkbox" value="quiet"><span>Quiet</span></label>
+        </fieldset>
+        <p class="say" id="seatSay" role="status"></p>
+        <button class="btn" type="button" id="best">Pick the best one for me</button>
+      </div>
+      <div class="floor"><svg id="floor" viewBox="0 0 760 500" role="group" aria-label="Library floor plan. Choose a free seat."></svg>
+        <ul class="key"><li class="k-free">Free and suits you</li><li class="k-other">Free</li><li class="k-taken">Taken</li><li class="k-yours">Yours</li></ul></div>
+    </article>
+    <details class="notes"><summary>How I made the seat finder</summary>
+      <div><p><b>The problem.</b> People leave bags on seats, so “occupied” and “in use” are different things. I counted both by hand for a week before writing any code.</p>
+      <p><b>What I did.</b> Each seat has a few plain facts about it. The finder scores free seats against your needs, then prefers ones with an empty seat next to them.</p>
+      <p><b>What I’d change.</b> It should learn when each floor gets busy, so it can tell you to come at nine instead.</p>
+      <p><b>Built with</b> JavaScript and SVG. The seats here are made-up data.</p></div></details>
+  </section>
+
+  <section class="bus" aria-labelledby="p2">
+    <div>
+      <h2 id="p2">Late bus</h2>
+      <p>The timetable says every ten minutes. Slide to the time you’d leave and see when the 38 really turns up.</p>
+      <label class="slide" for="leave">I get to the stop at <output id="leaveOut" for="leave"></output></label>
+      <input type="range" id="leave" min="420" max="1320" step="5" value="515">
+    </div>
+    <div class="busview">
+      <svg viewBox="0 0 720 230" aria-hidden="true">
+        <path d="M0 180H720" stroke="#1c1552" stroke-width="10"/><g id="ticks"></g>
+        <g transform="translate(640 0)"><path d="M0 176V60" stroke="#1c1552" stroke-width="8"/><rect x="-26" y="34" width="52" height="42" rx="8" fill="#1c1552"/><text x="0" y="63" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">38</text></g>
+        <g id="busArt"><rect x="0" y="86" width="150" height="80" rx="14" fill="#ff6a1a"/><g fill="#fff"><rect x="14" y="100" width="28" height="28" rx="4"/><rect x="48" y="100" width="28" height="28" rx="4"/><rect x="82" y="100" width="28" height="28" rx="4"/><path d="M118 100h20a10 10 0 0 1 10 10v44h-30z"/></g><g fill="#1c1552"><circle cx="36" cy="168" r="15"/><circle cx="114" cy="168" r="15"/></g><g fill="#fff"><circle cx="36" cy="168" r="5"/><circle cx="114" cy="168" r="5"/></g></g>
+      </svg>
+      <p class="arrive" id="arrive" aria-live="polite"></p>
+    </div>
+    <details class="notes"><summary>How I made Late bus</summary>
+      <div><p><b>The problem.</b> The official app shows the plan, not the pattern. Mornings were nearly always late, evenings hardly ever.</p>
+      <p><b>What I did.</b> I compared planned and actual times by hour, then used the typical delay for each hour. A simple average beat my first, much cleverer attempt.</p>
+      <p><b>What I’d change.</b> Rain matters more than I expected. I’d add the forecast.</p>
+      <p><b>Built with</b> Python for the analysis and JavaScript for this page. The times here are made-up data.</p></div></details>
+  </section>
+
+  <section class="plant" aria-labelledby="p3">
+    <div>
+      <h2 id="p3">Thirsty</h2>
+      <p>A sensor in a pot, and a chart that tells you when to water it. Choose how dry is too dry.</p>
+      <label class="slide" for="dry">Water it below <output id="dryOut" for="dry"></output></label>
+      <input type="range" id="dry" min="15" max="60" value="35">
+      <p class="say" id="plantSay" aria-live="polite"></p>
+    </div>
+    <svg id="chart" viewBox="0 0 720 340" role="img" aria-label="Soil moisture over fourteen days"></svg>
+    <details class="notes"><summary>How I made Thirsty</summary>
+      <div><p><b>The problem.</b> My flatmates and I each thought someone else had watered the fern.</p>
+      <p><b>What I did.</b> A cheap soil sensor sends a reading every hour. The page works out how fast the pot dries and marks each day it needs water.</p>
+      <p><b>What I’d change.</b> The first sensor rusted within a month. The next one will be the coated kind.</p>
+      <p><b>Built with</b> an ESP32 board, a little C++ and JavaScript. The readings here are made-up data.</p></div></details>
+  </section>
+
+  <section class="resume" id="resume">
+    <div class="r-head"><h2><span class="print-only">Mira Castellan, </span>Resume</h2><button class="btn no-print" type="button" id="print">Print or save as PDF</button></div>
+    <div class="r-grid">
+      <h3>Looking for</h3><div><p>A graduate role in front-end or product engineering, starting summer 2027.</p></div>
+      <h3>Study</h3><div><p><b>BSc Computer Science</b>, 2024 to 2027</p><p>Favourite modules: human-computer interaction, databases, statistics. Final project: the seat finder.</p></div>
+      <h3>Work</h3><div><p><b>Library assistant</b>, part time since 2025</p><p>Front desk, returns, and explaining the printer.</p><p class="gap"><b>Web volunteer, campus food bank</b>, 2025</p><p>Rebuilt the donation page so it works on old phones.</p></div>
+      <h3>Good at</h3><div><p>JavaScript, HTML, CSS, SVG, accessible forms, talking to people about what they need</p></div>
+      <h3>Learning</h3><div><p>TypeScript, automated testing, Postgres</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Got an everyday annoyance?</h2>
+    <p>I’d like to hear about it, especially if you’re hiring.</p>
+    <div class="mail"><a href="mailto:mira@example.com">mira@example.com</a><button class="btn" type="button" id="copy">Copy email</button></div>
+    <p id="copied" role="status"></p>
+  </section>
+</main>
+<footer><p>Mira Castellan</p><p class="credit">Designed and built by <a href="https://mjraut.github.io">Manoj Raut</a>. Concept profile.</p></footer>
+<script src="projects.js"></script>
+</body>
+</html>
