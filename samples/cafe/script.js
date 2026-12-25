@@ -1,0 +1,91 @@
+// Pocket Weather: weather picker, menu filters, opening hours and booking form.
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+/* Weather picker: changes the window scene and suggests a drink */
+const picks = {
+  rain: ['Cardamom mocha', 'Dark chocolate, a double shot and enough spice to dry your socks.'],
+  cold: ['Brown butter latte', 'Sweet, salty and hot enough to hold with both hands.'],
+  hot: ['Cold brew and orange', 'Eighteen hours in the making. Gone in about four minutes.'],
+};
+
+function setWeather(weather) {
+  const [name, why] = picks[weather];
+  document.body.dataset.weather = weather;
+  $('#pickName').textContent = name;
+  $('#pickWhy').textContent = why;
+  $$('#items li').forEach(li => li.classList.toggle('today', $('h3', li).textContent === name));
+}
+$$('.picker input').forEach(input => input.addEventListener('change', () => setWeather(input.value)));
+setWeather($('.picker input:checked').value);
+
+/* Menu filters */
+let category = 'all';
+function filterMenu() {
+  const veganOnly = $('#vegan').checked;
+  let shown = 0;
+  $$('#items li').forEach(li => {
+    const match = (category === 'all' || li.dataset.cat === category) && (!veganOnly || 'vegan' in li.dataset);
+    li.hidden = !match;
+    shown += match;
+  });
+  $('#count').textContent = `Showing ${shown} ${shown === 1 ? 'thing' : 'things'}`;
+}
+$$('.tabs button').forEach(button => button.addEventListener('click', () => {
+  category = button.dataset.filter;
+  $$('.tabs button').forEach(b => b.setAttribute('aria-pressed', b === button));
+  filterMenu();
+}));
+$('#vegan').addEventListener('change', filterMenu);
+filterMenu();
+
+/* Opening hours, in minutes from midnight. Index 0 is Sunday. */
+const hours = [[510, 900], [450, 1020], [450, 1020], [450, 1020], [450, 1020], [450, 1260], [510, 1260]];
+const clock = m => `${((m / 60 | 0) + 11) % 12 + 1}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'am' : 'pm'}`;
+
+function showStatus(now = new Date()) {
+  const day = now.getDay();
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const [open, close] = hours[day];
+  $('#status').textContent =
+    mins < open ? `Closed now. Opens today at ${clock(open)}.` :
+    mins < close ? `Open now, until ${clock(close)}.` :
+    `Closed now. Opens tomorrow at ${clock(hours[(day + 1) % 7][0])}.`;
+  $$('#hours tr').forEach(tr => tr.classList.toggle('now', tr.dataset.days.split(',').includes(String(day))));
+}
+showStatus();
+
+/* Booking form */
+const form = $('#bookForm');
+const localDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+form.date.min = localDate(new Date());
+
+const rules = {
+  name: v => v.trim() ? '' : 'Add a name for the booking.',
+  date: v => !v ? 'Choose a date.' : v < form.date.min ? 'Choose today or a later date.' : '',
+  time: v => {
+    if (!v) return 'Choose a time.';
+    if (!form.date.value) return '';
+    const [h, m] = v.split(':').map(Number);
+    const [open, close] = hours[new Date(form.date.value + 'T12:00').getDay()];
+    const mins = h * 60 + m;
+    return mins < open || mins > close - 60 ? `Choose between ${clock(open)} and ${clock(close - 60)} that day.` : '';
+  },
+  people: v => v >= 3 && v <= 8 ? '' : 'Tables can be booked for 3 to 8 people.',
+};
+function check(name) {
+  const input = form.elements[name];
+  const message = rules[name](input.value);
+  $(`#${name}-e`).textContent = message;
+  input.setAttribute('aria-invalid', Boolean(message));
+  input.setAttribute('aria-describedby', `${name}-e`);
+  return !message;
+}
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  $('#done').textContent = '';
+  const bad = Object.keys(rules).filter(name => !check(name));
+  if (bad.length) return form.elements[bad[0]].focus();
+  // Connect a form service here for a live business.
+  $('#done').textContent = 'All filled in correctly. Pocket Weather is a concept brand, so no booking was sent.';
+});

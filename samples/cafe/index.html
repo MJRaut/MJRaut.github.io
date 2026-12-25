@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Weather | Coffee and breakfast on Harbour Lane</title>
+<meta name="description" content="A neighbourhood cafe with a drink for whatever the sky is doing. See the menu, opening hours and how to find us.">
+<meta property="og:title" content="Pocket Weather">
+<meta property="og:description" content="A neighbourhood cafe with a drink for whatever the sky is doing.">
+<meta name="theme-color" content="#2f1a33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232f1a33'/%3E%3Cpath d='M8 12h14v6a7 7 0 0 1-14 0z' fill='%23ffc93d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-weather="rain">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#main">Pocket Weather</a>
+  <nav aria-label="Main">
+    <a href="#menu">Menu</a>
+    <a href="#room">The room</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="btn small" href="#book">Book a table</a>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>What’s it doing outside?</h1>
+      <p class="lede">Tell us the weather and we’ll tell you what to drink. Coffee, breakfast and good windows on Harbour Lane.</p>
+
+      <fieldset class="picker">
+        <legend>Right now it’s</legend>
+        <label><input type="radio" name="w" value="rain" checked><span>Raining</span></label>
+        <label><input type="radio" name="w" value="cold"><span>Freezing</span></label>
+        <label><input type="radio" name="w" value="hot"><span>Boiling hot</span></label>
+      </fieldset>
+
+      <div class="pick" aria-live="polite">
+        <p class="pick-name" id="pickName">Cardamom mocha</p>
+        <p id="pickWhy">Dark chocolate, a double shot and enough spice to dry your socks.</p>
+      </div>
+      <a class="btn" href="#menu">See the whole menu</a>
+    </div>
+
+    <svg class="window" viewBox="0 0 600 640" role="img" aria-label="A drink on the cafe windowsill with the weather outside">
+      <defs>
+        <clipPath id="pane"><rect x="40" y="30" width="520" height="470" rx="260" ry="235"/><rect x="40" y="265" width="520" height="235"/></clipPath>
+      </defs>
+      <g clip-path="url(#pane)">
+        <rect class="sky" x="40" y="30" width="520" height="470"/>
+        <circle class="only hot sun" cx="410" cy="170" r="74"/>
+        <g class="only rain cold cloud">
+          <path d="M120 190a46 46 0 0 1 82-30 58 58 0 0 1 108 18 38 38 0 0 1-4 76H150a34 34 0 0 1-30-64z"/>
+          <path d="M340 150a36 36 0 0 1 66-20 46 46 0 0 1 86 16 30 30 0 0 1-4 60H364a28 28 0 0 1-24-56z"/>
+        </g>
+        <g class="town">
+          <path d="M40 390h70v-60l34-30 34 30v40h52v-80h66v96h40v-50l40-34 40 34v24h60v-70h84v210H40z"/>
+          <g class="lit"><rect x="132" y="336" width="22" height="26"/><rect x="246" y="312" width="16" height="22"/><rect x="272" y="312" width="16" height="22"/><rect x="246" y="348" width="16" height="22"/><rect x="386" y="350" width="22" height="24"/><rect x="494" y="318" width="18" height="24"/><rect x="522" y="318" width="18" height="24"/></g>
+        </g>
+        <g class="only rain drops"><path d="M90 60l-16 44M170 40l-16 44M250 70l-16 44M330 44l-16 44M410 66l-16 44M490 48l-16 44M560 80l-16 44M120 180l-16 44M210 210l-16 44M300 176l-16 44M390 212l-16 44M470 184l-16 44M545 210l-16 44M80 310l-16 44M165 330l-16 44M260 300l-16 44M350 334l-16 44M440 304l-16 44M520 330l-16 44"/></g>
+        <g class="only cold flakes"><circle cx="100" cy="90" r="7"/><circle cx="180" cy="60" r="5"/><circle cx="260" cy="110" r="7"/><circle cx="345" cy="70" r="5"/><circle cx="430" cy="100" r="7"/><circle cx="505" cy="140" r="5"/><circle cx="130" cy="230" r="5"/><circle cx="225" cy="260" r="7"/><circle cx="320" cy="215" r="5"/><circle cx="400" cy="265" r="7"/><circle cx="490" cy="240" r="5"/><circle cx="85" cy="330" r="7"/><circle cx="355" cy="320" r="5"/></g>
+      </g>
+      <path class="frame" d="M40 500V265a260 235 0 0 1 520 0v235M300 30v470M40 290h520"/>
+      <rect class="sill" x="10" y="494" width="580" height="40" rx="6"/>
+      <rect class="sill-shade" x="34" y="534" width="532" height="20"/>
+      <g class="only rain cold mug">
+        <g class="steam"><path d="M262 300c-16-22 14-34 0-58"/><path d="M304 292c-16-22 14-34 0-58"/><path d="M346 300c-16-22 14-34 0-58"/></g>
+        <path class="handle" d="M388 372h26a40 40 0 0 1 0 80h-34"/>
+        <path class="cup" d="M212 340h180v84a70 70 0 0 1-70 70h-40a70 70 0 0 1-70-70z"/>
+        <ellipse class="rim" cx="302" cy="340" rx="90" ry="20"/>
+        <ellipse class="drink" cx="302" cy="342" rx="76" ry="14"/>
+        <path class="band" d="M212 392h180v22H212z"/>
+      </g>
+      <g class="only hot glass">
+        <path class="straw" d="M330 200l-22 200"/>
+        <path class="tumbler" d="M226 260h150l-18 234H244z"/>
+        <path class="cold-drink" d="M234 306h134l-14 180H248z"/>
+        <g class="ice"><rect x="252" y="314" width="40" height="40" rx="6" transform="rotate(-12 272 334)"/><rect x="306" y="322" width="38" height="38" rx="6" transform="rotate(14 325 341)"/><rect x="276" y="366" width="36" height="36" rx="6" transform="rotate(6 294 384)"/></g>
+        <g class="slice"><circle cx="374" cy="262" r="38"/><circle cx="374" cy="262" r="29"/><path d="M374 233v58M349 248l50 28M399 248l-50 28"/></g>
+      </g>
+    </svg>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="menu-head">
+      <h2>The menu</h2>
+      <div class="filters">
+        <div role="group" aria-label="Filter the menu" class="tabs">
+          <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+          <button type="button" data-filter="coffee" aria-pressed="false">Coffee</button>
+          <button type="button" data-filter="other" aria-pressed="false">Not coffee</button>
+          <button type="button" data-filter="baked" aria-pressed="false">Baked</button>
+          <button type="button" data-filter="plates" aria-pressed="false">Plates</button>
+        </div>
+        <label class="check"><input type="checkbox" id="vegan"> Vegan only</label>
+      </div>
+      <p class="count" id="count" role="status"></p>
+    </div>
+    <ul class="items" id="items">
+      <li data-cat="coffee"><h3>Cardamom mocha</h3><b>$5.50</b><p>Dark chocolate, double shot, green cardamom</p></li>
+      <li data-cat="coffee"><h3>Brown butter latte</h3><b>$5.75</b><p>Browned butter syrup, sea salt, steamed milk</p></li>
+      <li data-cat="coffee" data-vegan><h3>Cold brew and orange</h3><b>$5.25</b><p>Eighteen-hour brew over ice with a fresh slice</p></li>
+      <li data-cat="coffee"><h3>Flat white</h3><b>$4.50</b><p>The house blend, no fuss</p></li>
+      <li data-cat="coffee" data-vegan><h3>Filter of the week</h3><b>$4.00</b><p>One farm at a time. Ask what’s on</p></li>
+      <li data-cat="other" data-vegan><h3>Smoked black tea</h3><b>$4.00</b><p>A pot for one, or two if you’re kind</p></li>
+      <li data-cat="other"><h3>Turmeric milk</h3><b>$4.75</b><p>Ginger, black pepper, honey</p></li>
+      <li data-cat="other" data-vegan><h3>Rhubarb soda</h3><b>$4.50</b><p>Made here on Mondays, gone by Friday</p></li>
+      <li data-cat="baked"><h3>Miso banana bread</h3><b>$4.25</b><p>Toasted, with too much butter</p></li>
+      <li data-cat="baked"><h3>Pistachio morning bun</h3><b>$4.75</b><p>Out of the oven at half past seven</p></li>
+      <li data-cat="baked" data-vegan><h3>Oat and date slab</h3><b>$3.75</b><p>Holds you until lunch</p></li>
+      <li data-cat="plates"><h3>Eggs on sourdough</h3><b>$11.00</b><p>Chilli oil, soft herbs, any way you like them</p></li>
+      <li data-cat="plates" data-vegan><h3>Mushrooms on toast</h3><b>$12.50</b><p>White beans, garlic, lemon</p></li>
+      <li data-cat="plates"><h3>Grilled cheese and soup</h3><b>$13.00</b><p>Three cheeses. The soup changes with the sky</p></li>
+    </ul>
+    <p class="note">Oat and soy milk cost nothing extra. Tell us about allergies before you order.</p>
+  </section>
+
+  <section class="room" id="room">
+    <h2>Pick your seat</h2>
+    <div class="scenes">
+      <figure class="wide">
+        <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The counter with an espresso machine, pendant lamps and a cake case">
+          <rect width="800" height="460" fill="#2f1a33"/><rect y="300" width="800" height="160" fill="#c73866"/>
+          <g fill="#e14b7b"><rect x="0" y="320" width="60" height="140"/><rect x="120" y="320" width="60" height="140"/><rect x="240" y="320" width="60" height="140"/><rect x="360" y="320" width="60" height="140"/><rect x="480" y="320" width="60" height="140"/><rect x="600" y="320" width="60" height="140"/><rect x="720" y="320" width="60" height="140"/></g>
+          <rect y="286" width="800" height="24" fill="#ffd96b"/>
+          <g stroke="#f7fbff" stroke-width="3"><path d="M160 0v70M400 0v44M640 0v70"/></g>
+          <g fill="#ffc93d"><path d="M110 120a50 50 0 0 1 100 0z"/><path d="M350 94a50 50 0 0 1 100 0z"/><path d="M590 120a50 50 0 0 1 100 0z"/></g>
+          <g fill="#ffc93d" opacity=".13"><path d="M110 120h100l60 166H50z"/><path d="M350 94h100l70 192H280z"/><path d="M590 120h100l60 166H530z"/></g>
+          <g><rect x="90" y="190" width="200" height="96" rx="12" fill="#a9d3ee"/><rect x="106" y="236" width="168" height="50" fill="#2f1a33"/><rect x="138" y="228" width="26" height="22" fill="#f7fbff"/><rect x="214" y="228" width="26" height="22" fill="#f7fbff"/><path d="M142 286v-22h20v22zM218 286v-22h20v22z" fill="#f7fbff"/><g fill="#f7fbff"><rect x="110" y="172" width="26" height="18" rx="4"/><rect x="142" y="172" width="26" height="18" rx="4"/><rect x="174" y="172" width="26" height="18" rx="4"/></g><circle cx="190" cy="210" r="9" fill="#c73866"/></g>
+          <g><rect x="470" y="180" width="250" height="106" rx="10" fill="#f7fbff" opacity=".92"/><path d="M470 232h250" stroke="#2f1a33" stroke-width="4"/><g fill="#8a4b2d"><path d="M490 230v-20a18 18 0 0 1 36 0v20zM540 230v-20a18 18 0 0 1 36 0v20zM590 230v-20a18 18 0 0 1 36 0v20z"/></g><g fill="#9bbf6b"><circle cx="668" cy="216" r="14"/><circle cx="698" cy="216" r="14"/></g><g fill="#ffc93d"><rect x="490" y="258" width="50" height="26" rx="4"/><rect x="552" y="258" width="50" height="26" rx="4"/></g><g fill="#c73866"><path d="M620 284l24-28 24 28zM676 284l18-28 18 28z"/></g></g>
+        </svg>
+        <figcaption><b>At the counter.</b> For people who like to watch, and people in a hurry.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A window bench with cushions and a round table">
+          <rect width="400" height="460" fill="#ffc93d"/><rect x="50" y="40" width="300" height="230" rx="16" fill="#a9d3ee"/><path d="M50 210l70-60 60 50 70-80 100 90v44a16 16 0 0 1-16 16H66a16 16 0 0 1-16-16z" fill="#6f9fc0"/><path d="M200 40v230M50 150h300" stroke="#f7fbff" stroke-width="10"/><rect x="50" y="40" width="300" height="230" rx="16" fill="none" stroke="#f7fbff" stroke-width="12"/><rect x="0" y="330" width="400" height="40" fill="#c73866"/><rect x="0" y="370" width="400" height="90" fill="#2f1a33"/><rect x="36" y="274" width="76" height="62" rx="14" fill="#f7fbff" transform="rotate(-8 74 305)"/><rect x="296" y="272" width="76" height="62" rx="14" fill="#e14b7b" transform="rotate(9 334 303)"/><ellipse cx="205" cy="350" rx="86" ry="18" fill="#f7fbff"/><path d="M198 360h14v100h-14z" fill="#f7fbff"/><path d="M176 318h50v14a18 18 0 0 1-18 18h-14a18 18 0 0 1-18-18z" fill="#2f1a33"/><path d="M226 322h8a8 8 0 0 1 0 16h-10" fill="none" stroke="#2f1a33" stroke-width="5"/>
+        </svg>
+        <figcaption><b>The window bench.</b> Best in the rain. Two hours is fine.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The back yard with a striped umbrella, a table and string lights">
+          <rect width="400" height="460" fill="#a9d3ee"/><rect y="240" width="400" height="150" fill="#e8f3fa"/><g stroke="#c4dcea" stroke-width="3"><path d="M0 280h400M0 320h400M0 360h400M60 240v40M160 240v40M260 240v40M360 240v40M110 280v40M210 280v40M310 280v40M60 320v40M160 320v40M260 320v40M360 320v40"/></g><rect y="390" width="400" height="70" fill="#7ea35a"/><path d="M0 60q100 60 200 10t200 10" fill="none" stroke="#2f1a33" stroke-width="3"/><g fill="#ffc93d"><circle cx="50" cy="88" r="9"/><circle cx="110" cy="100" r="9"/><circle cx="175" cy="88" r="9"/><circle cx="240" cy="70" r="9"/><circle cx="305" cy="78" r="9"/><circle cx="365" cy="88" r="9"/></g><path d="M200 170v250" stroke="#2f1a33" stroke-width="8"/><path d="M70 240a130 100 0 0 1 260 0z" fill="#c73866"/><path d="M122 240a78 100 0 0 1 78-100 26 100 0 0 0-26 100zM278 240a78 100 0 0 0-78-100 26 100 0 0 1 26 100z" fill="#f7fbff"/><ellipse cx="200" cy="350" rx="92" ry="16" fill="#2f1a33"/><path d="M150 312h32l-4 36h-24z" fill="#ffc93d"/><path d="M222 320h34v12a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z" fill="#f7fbff"/><path d="M20 390q-6-60 24-90 24 34 14 90zM350 390q-10-50 16-80 26 30 20 80z" fill="#4f7a3d"/>
+        </svg>
+        <figcaption><b>The yard.</b> Sun until three. Dogs outrank people.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="where">
+      <h2>Come by</h2>
+      <p class="status" id="status" role="status"></p>
+      <table>
+        <caption class="sr">Opening hours</caption>
+        <tbody id="hours">
+          <tr data-days="1,2,3,4"><th scope="row">Monday to Thursday</th><td>7:30 am to 5 pm</td></tr>
+          <tr data-days="5"><th scope="row">Friday</th><td>7:30 am to 9 pm</td></tr>
+          <tr data-days="6"><th scope="row">Saturday</th><td>8:30 am to 9 pm</td></tr>
+          <tr data-days="0"><th scope="row">Sunday</th><td>8:30 am to 3 pm</td></tr>
+        </tbody>
+      </table>
+      <address>14 Harbour Lane, opposite the clock tower</address>
+      <a class="btn wa" href="https://wa.me/?text=Hi%20Pocket%20Weather%2C%20is%20the%20window%20bench%20free%3F" target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </div>
+    <svg class="map" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map: the cafe is on Harbour Lane between Mill Street and Station Road, opposite the clock tower and above the harbour">
+      <rect width="640" height="520" fill="#cfe5d2"/>
+      <path d="M0 400q160-40 320 0t320-10v130H0z" fill="#a9d3ee"/>
+      <g stroke="#fff" stroke-linecap="round" fill="none"><path stroke-width="34" d="M-20 270H660"/><path stroke-width="24" d="M150-20V380M470-20V376M-20 110H660"/></g>
+      <g fill="#b4d3b9"><rect x="20" y="140" width="100" height="100" rx="8"/><rect x="180" y="140" width="110" height="100" rx="8"/><rect x="500" y="140" width="120" height="100" rx="8"/><rect x="180" y="14" width="260" height="70" rx="8"/><rect x="180" y="304" width="250" height="60" rx="8"/><rect x="20" y="304" width="100" height="60" rx="8"/></g>
+      <g transform="translate(366 304)"><rect x="-16" y="4" width="32" height="56" fill="#2f1a33"/><path d="M-20 4L0-22 20 4z" fill="#2f1a33"/><circle cy="20" r="10" fill="#fff"/><path d="M0 13v7l5 3" stroke="#2f1a33" stroke-width="2.5" fill="none"/></g>
+      <g font-family="Figtree,sans-serif" font-weight="600" font-size="17" fill="#2f1a33"><text x="24" y="276">Harbour Lane</text><text transform="translate(156 90) rotate(-90)" font-size="15" text-anchor="middle" y="0" x="50">Mill St</text><text transform="translate(476 60) rotate(-90)" font-size="15" text-anchor="middle">Station Rd</text><text x="250" y="470" font-size="19">The harbour</text><text x="256" y="339" font-size="15">Clock tower</text></g>
+      <g transform="translate(366 240)"><path d="M0 0C-44-46-50-66-50-88a50 50 0 0 1 100 0c0 22-6 42-50 88z" fill="#c73866"/><path d="M-22-104h38v18a18 18 0 0 1-18 18h-2a18 18 0 0 1-18-18z" fill="#fff"/><path d="M16-98h6a8 8 0 0 1 0 16h-8" fill="none" stroke="#fff" stroke-width="5"/></g>
+    </svg>
+  </section>
+
+  <section class="book" id="book">
+    <div>
+      <h2>Save a table</h2>
+      <p>For groups of up to eight. Smaller than three? Just turn up.</p>
+    </div>
+    <form id="bookForm" novalidate>
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><p class="err" id="name-e"></p></div>
+      <div class="field"><label for="date">Date</label><input id="date" name="date" type="date" required><p class="err" id="date-e"></p></div>
+      <div class="field"><label for="time">Time</label><input id="time" name="time" type="time" required><p class="err" id="time-e"></p></div>
+      <div class="field"><label for="people">People</label><input id="people" name="people" type="number" min="3" max="8" value="4" inputmode="numeric" required><p class="err" id="people-e"></p></div>
+      <button class="btn" type="submit">Request the table</button>
+      <p class="done" id="done" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p class="brand">Pocket Weather</p>
+  <p>14 Harbour Lane. Open every day.</p>
+  <p class="credit">Designed and built by <a href="https://mjraut.github.io">Manoj Raut</a>. Concept brand.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
