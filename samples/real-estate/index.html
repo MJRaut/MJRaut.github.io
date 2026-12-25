@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homes for sale in Port Ellery | Fennimore Row</title>
+<meta name="description" content="Walk down the street and find your next home. Search houses and flats for sale in Port Ellery.">
+<meta property="og:title" content="Homes for sale in Port Ellery | Fennimore Row">
+<meta property="og:description" content="Walk down the street and find your next home. Search houses and flats for sale in Port Ellery.">
+<meta name="theme-color" content="#f6d4cb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V13L16 3l12 10v17z' fill='%231d5a49'/%3E%3Cpath d='M12 30V18h8v12z' fill='%23f6d4cb'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html">Fennimore Row</a>
+  <nav aria-label="Main"><a href="index.html" aria-current=page>Homes</a><a href="selling.html">Selling</a><a href="contact.html">About and contact</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+  <h1>Walk down the street. Pick a door.</h1>
+  <form class="search" id="search" aria-label="Search homes">
+    <label>Type<select name="type"><option value="">House or flat</option><option value="house">House</option><option value="flat">Flat</option></select></label>
+    <label>Bedrooms<select name="beds"><option value="0">Any number</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="4">4 or more</option></select></label>
+    <label>Most you’d pay<select name="max"><option value="9999999">Any price</option><option value="300000">$300,000</option><option value="450000">$450,000</option><option value="600000">$600,000</option></select></label>
+    <label class="tick"><input type="checkbox" name="garden"> Has a garden</label>
+  </form>
+  <div class="street-scroll" tabindex="0" role="region" aria-label="Street of homes for sale"><svg id="street" viewBox="0 0 1680 430"></svg></div>
+</section>
+
+<section class="results" id="homes">
+  <div class="results-head">
+    <h2 id="count" role="status">Homes for sale</h2>
+    <label class="tick"><input type="checkbox" id="savedOnly"> Saved homes only</label>
+    <label class="sort">Sort by<select id="sort"><option value="low">Lowest price</option><option value="high">Highest price</option><option value="size">Most space</option></select></label>
+  </div>
+  <div id="list" class="list"></div>
+  <noscript><p>Turn on JavaScript to search homes, or visit us at 22 Fennimore Row.</p></noscript>
+</section>
+
+<section class="sellband">
+  <h2>Thinking of selling yours?</h2>
+  <p>We’ll visit, measure up and tell you what we think it will really sell for. It takes about forty minutes.</p>
+  <a class="btn light" href="selling.html">See how we sell homes</a>
+</section>
+
+<dialog id="detail" aria-labelledby="dTitle"></dialog>
+</main>
+<footer>
+  <p class="brand">Fennimore Row</p>
+  <p>Estate agents in Port Ellery<br>22 Fennimore Row, open Monday to Saturday</p>
+  <p class="credit">Designed and built by <a href="https://mjraut.github.io">Manoj Raut</a>. Concept brand.</p>
+</footer>
+<script src="homes.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sell your home | Fennimore Row</title>
+<meta name="description" content="How we sell homes in Port Ellery, what it costs and what you will take home.">
+<meta property="og:title" content="Sell your home | Fennimore Row">
+<meta property="og:description" content="How we sell homes in Port Ellery, what it costs and what you will take home.">
+<meta name="theme-color" content="#f6d4cb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V13L16 3l12 10v17z' fill='%231d5a49'/%3E%3Cpath d='M12 30V18h8v12z' fill='%23f6d4cb'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html">Fennimore Row</a>
+  <nav aria-label="Main"><a href="index.html">Homes</a><a href="selling.html" aria-current=page>Selling</a><a href="contact.html">About and contact</a></nav>
+</header>
+<main id="main">
+<section class="intro">
+  <h1>One agent, from first visit to handing over the keys</h1>
+  <p>The person who values your home is the person who shows it, negotiates for you and picks up when you call.</p>
+</section>
+
+<section class="steps">
+  <h2>What happens, and when</h2>
+  <ol>
+    <li><h3>We visit</h3><b>Day 1</b><p>We measure every room and look at what sold nearby. You get a price range in writing, with the reasons.</p></li>
+    <li><h3>We get it ready</h3><b>Week 1</b><p>Photos, a floor plan and a plain description. You approve all of it before anyone else sees it.</p></li>
+    <li><h3>People come round</h3><b>Weeks 2 to 6</b><p>We show every buyer round ourselves and tell you what they said that evening, including the blunt parts.</p></li>
+    <li><h3>You choose an offer</h3><b>When it’s right</b><p>We check each buyer’s finances first, so you compare offers that can actually go through.</p></li>
+    <li><h3>We see it through</h3><b>Until moving day</b><p>We chase the paperwork every week and send you a short update each Friday.</p></li>
+  </ol>
+</section>
+
+<section class="cost">
+  <div>
+    <h2>What you’d take home</h2>
+    <p>Our fee is 1.4% of the sale price, and nothing if it doesn’t sell. Photos and floor plans are included.</p>
+  </div>
+  <form id="takehome" class="calc">
+    <label>Sale price <output id="priceOut"></output><input type="range" name="price" min="150000" max="1000000" step="5000" value="420000"></label>
+    <label>Left on your mortgage <output id="owedOut"></output><input type="range" name="owed" min="0" max="800000" step="5000" value="180000"></label>
+    <dl aria-live="polite"><div><dt>Our fee</dt><dd id="fee"></dd></div><div class="big"><dt>Left for you</dt><dd id="left"></dd></div></dl>
+    <p>An estimate before legal costs and taxes.</p>
+  </form>
+</section>
+
+<section class="sellband">
+  <h2>Start with a visit</h2>
+  <p>It’s free, and there’s nothing to sign.</p>
+  <a class="btn light" href="contact.html?about=selling">Ask for a valuation</a>
+</section>
+</main>
+<footer>
+  <p class="brand">Fennimore Row</p>
+  <p>Estate agents in Port Ellery<br>22 Fennimore Row, open Monday to Saturday</p>
+  <p class="credit">Designed and built by <a href="https://mjraut.github.io">Manoj Raut</a>. Concept brand.</p>
+</footer>
+<script src="selling.js"></script>
+</body>
+</html>

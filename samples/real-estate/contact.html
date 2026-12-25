@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About and contact | Fennimore Row</title>
+<meta name="description" content="A small estate agency on Fennimore Row, Port Ellery. Ask a question or arrange a viewing.">
+<meta property="og:title" content="About and contact | Fennimore Row">
+<meta property="og:description" content="A small estate agency on Fennimore Row, Port Ellery. Ask a question or arrange a viewing.">
+<meta name="theme-color" content="#f6d4cb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V13L16 3l12 10v17z' fill='%231d5a49'/%3E%3Cpath d='M12 30V18h8v12z' fill='%23f6d4cb'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html">Fennimore Row</a>
+  <nav aria-label="Main"><a href="index.html">Homes</a><a href="selling.html">Selling</a><a href="contact.html" aria-current=page>About and contact</a></nav>
+</header>
+<main id="main">
+<section class="intro">
+  <h1>We only sell homes we can walk to</h1>
+  <p>Our office is in the middle of the streets we cover. We know which side gets the evening sun, where the bins go, and which cellar floods.</p>
+</section>
+
+<section class="contact">
+  <div class="know">
+    <h2>What you can expect</h2>
+    <p><b>Straight answers.</b> If a home has a problem, it’s in the description, not in the small print.</p>
+    <p><b>Small numbers.</b> We take on a handful of homes at a time so each one gets shown properly.</p>
+    <p><b>Quick replies.</b> Ask before four and you’ll hear back the same day.</p>
+    <table>
+      <caption>Office hours</caption>
+      <tr><th scope="row">Monday to Friday</th><td>9 am to 6 pm</td></tr>
+      <tr><th scope="row">Saturday</th><td>10 am to 4 pm</td></tr>
+      <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+    </table>
+  </div>
+  <form id="enquiry" class="enquiry" novalidate>
+    <h2>Ask us something</h2>
+    <label for="about">It’s about</label>
+    <select id="about" name="about"><option value="viewing">Seeing a home</option><option value="selling">Selling my home</option><option value="other">Something else</option></select>
+    <div id="homeField"><label for="home">Which home</label><select id="home" name="home"></select></div>
+    <label for="name">Your name</label><input id="name" name="name" autocomplete="name"><p class="err" id="name-e"></p>
+    <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><p class="err" id="email-e"></p>
+    <label for="message">Message</label><textarea id="message" name="message" rows="4"></textarea><p class="err" id="message-e"></p>
+    <button class="btn" type="submit">Send enquiry</button>
+    <p id="done" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>
+  <p class="brand">Fennimore Row</p>
+  <p>Estate agents in Port Ellery<br>22 Fennimore Row, open Monday to Saturday</p>
+  <p class="credit">Designed and built by <a href="https://mjraut.github.io">Manoj Raut</a>. Concept brand.</p>
+</footer>
+<script src="homes.js"></script>
+<script src="contact.js"></script>
+</body>
+</html>
