@@ -3,11 +3,11 @@
 
 :root{
   --plum:#2f1a33; --berry:#c73866; --yolk:#ffc93d; --sky:#a9d3ee; --milk:#f7fbff;
-  --hero:#a9d3ee; --pane:#6f93ad; --town:#3f5873; --drink:#4a2618;
+  --hero:#a9d3ee;
   --pad:clamp(1.25rem,5vw,5rem);
 }
-[data-weather=cold]{--hero:#dcebf5;--pane:#b9cfdf;--town:#7d94a8;--drink:#c58a4a}
-[data-weather=hot]{--hero:#ffc93d;--pane:#7cc4ee;--town:#c73866;--drink:#4a2618}
+[data-weather=cold]{--hero:#dcebf5}
+[data-weather=hot]{--hero:#ffc93d}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
@@ -43,26 +43,9 @@ h1{font-size:clamp(3rem,7.4vw,6.6rem);line-height:.95;text-wrap:balance}
 .picker input:focus-visible+span{outline:3px solid var(--berry);outline-offset:3px}
 .pick{margin:1.75rem 0;min-height:6.4rem;max-width:36ch}
 .pick-name{font-size:2rem;margin-bottom:.5rem}
-.window{width:100%;max-height:78vh;display:block}
-
-.sky{fill:var(--pane);transition:fill .5s}
-.town path{fill:var(--town);transition:fill .5s}
-.lit{fill:var(--yolk)} .sun{fill:var(--yolk)} .cloud{fill:var(--milk)}
-.frame{fill:none;stroke:var(--milk);stroke-width:16}
-.sill{fill:var(--milk)} .sill-shade{fill:var(--plum);opacity:.14}
-.drops{stroke:var(--milk);stroke-width:5;stroke-linecap:round;animation:fall .9s linear infinite}
-.flakes{fill:var(--milk);animation:drift 5s ease-in-out infinite alternate}
-.cup{fill:var(--berry)} .rim{fill:#e8638b} .drink{fill:var(--drink)} .band{fill:var(--yolk)}
-.handle{fill:none;stroke:var(--berry);stroke-width:20}
-.steam{fill:none;stroke:var(--milk);stroke-width:9;stroke-linecap:round;opacity:.9;animation:steam 3s ease-in-out infinite alternate}
-.tumbler{fill:var(--milk);opacity:.6} .cold-drink{fill:var(--drink)} .ice{fill:var(--milk);opacity:.45}
-.straw{stroke:var(--berry);stroke-width:12;stroke-linecap:round}
-.slice circle:first-child{fill:#f28a1c} .slice circle{fill:#ffb347} .slice path{stroke:#fff3d6;stroke-width:4}
-.only{display:none}
-[data-weather=rain] .only.rain,[data-weather=cold] .only.cold,[data-weather=hot] .only.hot{display:inline}
-@keyframes fall{from{transform:translate(12px,-34px)}to{transform:translate(-12px,34px)}}
-@keyframes drift{from{transform:translate(-8px,-14px)}to{transform:translate(10px,20px)}}
-@keyframes steam{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
+.window{align-self:start;justify-self:center;width:min(100%,34rem,calc((100svh - 9rem)*.86));margin-bottom:clamp(2.5rem,6vw,5rem);border:14px solid var(--milk);border-bottom-width:22px;border-radius:17rem 17rem 0 0;overflow:hidden;background:var(--plum)}
+.window img{display:none;width:100%;height:auto;aspect-ratio:1000/1120;object-fit:cover}
+[data-weather=rain] .window .rain,[data-weather=cold] .window .cold,[data-weather=hot] .window .hot{display:block}
 
 .menu{padding:clamp(4rem,9vw,7.5rem) var(--pad);display:grid;grid-template-columns:minmax(15rem,1fr) 2.4fr;gap:clamp(2rem,6vw,6rem)}
 .menu-head{align-self:start;position:sticky;top:6rem}
@@ -84,8 +67,8 @@ h1{font-size:clamp(3rem,7.4vw,6.6rem);line-height:.95;text-wrap:balance}
 .note{grid-column:2}
 
 .room{background:var(--plum);color:var(--milk);padding:clamp(4rem,9vw,7rem) var(--pad)}
-.scenes{display:grid;grid-template-columns:1.74fr .87fr .87fr;gap:1.25rem;margin-top:2.5rem}
-figure{margin:0} figure svg{width:100%;height:clamp(20rem,33vw,30rem);display:block;border-radius:10px}
+.scenes{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:1.25rem;margin-top:2.5rem}
+figure{margin:0} figure img{width:100%;height:clamp(18rem,29vw,28rem);object-fit:cover;display:block;border-radius:10px}
 figcaption{margin-top:1rem;max-width:38ch}
 
 .visit{display:grid;grid-template-columns:1fr 1.25fr;background:var(--yolk)}
@@ -115,7 +98,7 @@ footer .brand{font-size:1.75rem}
 @media(max-width:900px){
   .hero,.menu,.visit,.book{grid-template-columns:1fr}
   .hero-copy{padding-bottom:0}
-  .window{max-height:30rem}
+  .window{width:min(100%,26rem);margin-bottom:0}
   .menu-head{position:static}
   .tabs{flex-direction:row;flex-wrap:wrap;gap:.25rem 1.25rem}
   .note{grid-column:1}
@@ -125,7 +108,7 @@ footer .brand{font-size:1.75rem}
 @media(max-width:620px){
   .top{gap:1rem}.top nav{display:none}
   .items,form,.scenes{grid-template-columns:1fr}
-  figure svg,.scenes .wide svg{height:auto}
+  figure img{height:auto}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 

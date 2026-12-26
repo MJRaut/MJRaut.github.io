@@ -46,43 +46,11 @@
       <a class="btn" href="#menu">See the whole menu</a>
     </div>
 
-    <svg class="window" viewBox="0 0 600 640" role="img" aria-label="A drink on the cafe windowsill with the weather outside">
-      <defs>
-        <clipPath id="pane"><rect x="40" y="30" width="520" height="470" rx="260" ry="235"/><rect x="40" y="265" width="520" height="235"/></clipPath>
-      </defs>
-      <g clip-path="url(#pane)">
-        <rect class="sky" x="40" y="30" width="520" height="470"/>
-        <circle class="only hot sun" cx="410" cy="170" r="74"/>
-        <g class="only rain cold cloud">
-          <path d="M120 190a46 46 0 0 1 82-30 58 58 0 0 1 108 18 38 38 0 0 1-4 76H150a34 34 0 0 1-30-64z"/>
-          <path d="M340 150a36 36 0 0 1 66-20 46 46 0 0 1 86 16 30 30 0 0 1-4 60H364a28 28 0 0 1-24-56z"/>
-        </g>
-        <g class="town">
-          <path d="M40 390h70v-60l34-30 34 30v40h52v-80h66v96h40v-50l40-34 40 34v24h60v-70h84v210H40z"/>
-          <g class="lit"><rect x="132" y="336" width="22" height="26"/><rect x="246" y="312" width="16" height="22"/><rect x="272" y="312" width="16" height="22"/><rect x="246" y="348" width="16" height="22"/><rect x="386" y="350" width="22" height="24"/><rect x="494" y="318" width="18" height="24"/><rect x="522" y="318" width="18" height="24"/></g>
-        </g>
-        <g class="only rain drops"><path d="M90 60l-16 44M170 40l-16 44M250 70l-16 44M330 44l-16 44M410 66l-16 44M490 48l-16 44M560 80l-16 44M120 180l-16 44M210 210l-16 44M300 176l-16 44M390 212l-16 44M470 184l-16 44M545 210l-16 44M80 310l-16 44M165 330l-16 44M260 300l-16 44M350 334l-16 44M440 304l-16 44M520 330l-16 44"/></g>
-        <g class="only cold flakes"><circle cx="100" cy="90" r="7"/><circle cx="180" cy="60" r="5"/><circle cx="260" cy="110" r="7"/><circle cx="345" cy="70" r="5"/><circle cx="430" cy="100" r="7"/><circle cx="505" cy="140" r="5"/><circle cx="130" cy="230" r="5"/><circle cx="225" cy="260" r="7"/><circle cx="320" cy="215" r="5"/><circle cx="400" cy="265" r="7"/><circle cx="490" cy="240" r="5"/><circle cx="85" cy="330" r="7"/><circle cx="355" cy="320" r="5"/></g>
-      </g>
-      <path class="frame" d="M40 500V265a260 235 0 0 1 520 0v235M300 30v470M40 290h520"/>
-      <rect class="sill" x="10" y="494" width="580" height="40" rx="6"/>
-      <rect class="sill-shade" x="34" y="534" width="532" height="20"/>
-      <g class="only rain cold mug">
-        <g class="steam"><path d="M262 300c-16-22 14-34 0-58"/><path d="M304 292c-16-22 14-34 0-58"/><path d="M346 300c-16-22 14-34 0-58"/></g>
-        <path class="handle" d="M388 372h26a40 40 0 0 1 0 80h-34"/>
-        <path class="cup" d="M212 340h180v84a70 70 0 0 1-70 70h-40a70 70 0 0 1-70-70z"/>
-        <ellipse class="rim" cx="302" cy="340" rx="90" ry="20"/>
-        <ellipse class="drink" cx="302" cy="342" rx="76" ry="14"/>
-        <path class="band" d="M212 392h180v22H212z"/>
-      </g>
-      <g class="only hot glass">
-        <path class="straw" d="M330 200l-22 200"/>
-        <path class="tumbler" d="M226 260h150l-18 234H244z"/>
-        <path class="cold-drink" d="M234 306h134l-14 180H248z"/>
-        <g class="ice"><rect x="252" y="314" width="40" height="40" rx="6" transform="rotate(-12 272 334)"/><rect x="306" y="322" width="38" height="38" rx="6" transform="rotate(14 325 341)"/><rect x="276" y="366" width="36" height="36" rx="6" transform="rotate(6 294 384)"/></g>
-        <g class="slice"><circle cx="374" cy="262" r="38"/><circle cx="374" cy="262" r="29"/><path d="M374 233v58M349 248l50 28M399 248l-50 28"/></g>
-      </g>
-    </svg>
+    <div class="window">
+      <img class="rain" src="images/mocha-rain.webp" width="1000" height="1120" alt="A mocha in a pink cup on the windowsill, with rain on the glass" fetchpriority="high">
+      <img class="cold" src="images/latte-snow.webp" width="1000" height="1120" alt="A latte in a yellow cup on the windowsill, with snow piled up outside" loading="lazy">
+      <img class="hot" src="images/cold-brew-sun.webp" width="1000" height="1120" alt="Iced cold brew with a slice of orange on a sunny windowsill" loading="lazy">
+    </div>
   </section>
 
   <section class="menu" id="menu">
@@ -123,28 +91,15 @@
     <h2>Pick your seat</h2>
     <div class="scenes">
       <figure class="wide">
-        <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The counter with an espresso machine, pendant lamps and a cake case">
-          <rect width="800" height="460" fill="#2f1a33"/><rect y="300" width="800" height="160" fill="#c73866"/>
-          <g fill="#e14b7b"><rect x="0" y="320" width="60" height="140"/><rect x="120" y="320" width="60" height="140"/><rect x="240" y="320" width="60" height="140"/><rect x="360" y="320" width="60" height="140"/><rect x="480" y="320" width="60" height="140"/><rect x="600" y="320" width="60" height="140"/><rect x="720" y="320" width="60" height="140"/></g>
-          <rect y="286" width="800" height="24" fill="#ffd96b"/>
-          <g stroke="#f7fbff" stroke-width="3"><path d="M160 0v70M400 0v44M640 0v70"/></g>
-          <g fill="#ffc93d"><path d="M110 120a50 50 0 0 1 100 0z"/><path d="M350 94a50 50 0 0 1 100 0z"/><path d="M590 120a50 50 0 0 1 100 0z"/></g>
-          <g fill="#ffc93d" opacity=".13"><path d="M110 120h100l60 166H50z"/><path d="M350 94h100l70 192H280z"/><path d="M590 120h100l60 166H530z"/></g>
-          <g><rect x="90" y="190" width="200" height="96" rx="12" fill="#a9d3ee"/><rect x="106" y="236" width="168" height="50" fill="#2f1a33"/><rect x="138" y="228" width="26" height="22" fill="#f7fbff"/><rect x="214" y="228" width="26" height="22" fill="#f7fbff"/><path d="M142 286v-22h20v22zM218 286v-22h20v22z" fill="#f7fbff"/><g fill="#f7fbff"><rect x="110" y="172" width="26" height="18" rx="4"/><rect x="142" y="172" width="26" height="18" rx="4"/><rect x="174" y="172" width="26" height="18" rx="4"/></g><circle cx="190" cy="210" r="9" fill="#c73866"/></g>
-          <g><rect x="470" y="180" width="250" height="106" rx="10" fill="#f7fbff" opacity=".92"/><path d="M470 232h250" stroke="#2f1a33" stroke-width="4"/><g fill="#8a4b2d"><path d="M490 230v-20a18 18 0 0 1 36 0v20zM540 230v-20a18 18 0 0 1 36 0v20zM590 230v-20a18 18 0 0 1 36 0v20z"/></g><g fill="#9bbf6b"><circle cx="668" cy="216" r="14"/><circle cx="698" cy="216" r="14"/></g><g fill="#ffc93d"><rect x="490" y="258" width="50" height="26" rx="4"/><rect x="552" y="258" width="50" height="26" rx="4"/></g><g fill="#c73866"><path d="M620 284l24-28 24 28zM676 284l18-28 18 28z"/></g></g>
-        </svg>
+        <img src="images/counter.webp" width="1500" height="860" alt="The counter with a pink espresso machine, jars of beans, a shelf of cups and yellow lamps" loading="lazy">
         <figcaption><b>At the counter.</b> For people who like to watch, and people in a hurry.</figcaption>
       </figure>
       <figure>
-        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A window bench with cushions and a round table">
-          <rect width="400" height="460" fill="#ffc93d"/><rect x="50" y="40" width="300" height="230" rx="16" fill="#a9d3ee"/><path d="M50 210l70-60 60 50 70-80 100 90v44a16 16 0 0 1-16 16H66a16 16 0 0 1-16-16z" fill="#6f9fc0"/><path d="M200 40v230M50 150h300" stroke="#f7fbff" stroke-width="10"/><rect x="50" y="40" width="300" height="230" rx="16" fill="none" stroke="#f7fbff" stroke-width="12"/><rect x="0" y="330" width="400" height="40" fill="#c73866"/><rect x="0" y="370" width="400" height="90" fill="#2f1a33"/><rect x="36" y="274" width="76" height="62" rx="14" fill="#f7fbff" transform="rotate(-8 74 305)"/><rect x="296" y="272" width="76" height="62" rx="14" fill="#e14b7b" transform="rotate(9 334 303)"/><ellipse cx="205" cy="350" rx="86" ry="18" fill="#f7fbff"/><path d="M198 360h14v100h-14z" fill="#f7fbff"/><path d="M176 318h50v14a18 18 0 0 1-18 18h-14a18 18 0 0 1-18-18z" fill="#2f1a33"/><path d="M226 322h8a8 8 0 0 1 0 16h-10" fill="none" stroke="#2f1a33" stroke-width="5"/>
-        </svg>
+        <img src="images/window-bench.webp" width="900" height="1040" alt="A round table by the window bench, with cushions, a coffee and a notebook" loading="lazy">
         <figcaption><b>The window bench.</b> Best in the rain. Two hours is fine.</figcaption>
       </figure>
       <figure>
-        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The back yard with a striped umbrella, a table and string lights">
-          <rect width="400" height="460" fill="#a9d3ee"/><rect y="240" width="400" height="150" fill="#e8f3fa"/><g stroke="#c4dcea" stroke-width="3"><path d="M0 280h400M0 320h400M0 360h400M60 240v40M160 240v40M260 240v40M360 240v40M110 280v40M210 280v40M310 280v40M60 320v40M160 320v40M260 320v40M360 320v40"/></g><rect y="390" width="400" height="70" fill="#7ea35a"/><path d="M0 60q100 60 200 10t200 10" fill="none" stroke="#2f1a33" stroke-width="3"/><g fill="#ffc93d"><circle cx="50" cy="88" r="9"/><circle cx="110" cy="100" r="9"/><circle cx="175" cy="88" r="9"/><circle cx="240" cy="70" r="9"/><circle cx="305" cy="78" r="9"/><circle cx="365" cy="88" r="9"/></g><path d="M200 170v250" stroke="#2f1a33" stroke-width="8"/><path d="M70 240a130 100 0 0 1 260 0z" fill="#c73866"/><path d="M122 240a78 100 0 0 1 78-100 26 100 0 0 0-26 100zM278 240a78 100 0 0 0-78-100 26 100 0 0 1 26 100z" fill="#f7fbff"/><ellipse cx="200" cy="350" rx="92" ry="16" fill="#2f1a33"/><path d="M150 312h32l-4 36h-24z" fill="#ffc93d"/><path d="M222 320h34v12a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z" fill="#f7fbff"/><path d="M20 390q-6-60 24-90 24 34 14 90zM350 390q-10-50 16-80 26 30 20 80z" fill="#4f7a3d"/>
-        </svg>
+        <img src="images/yard.webp" width="900" height="1040" alt="A wooden table in the yard with iced coffee and a latte in the sun" loading="lazy">
         <figcaption><b>The yard.</b> Sun until three. Dogs outrank people.</figcaption>
       </figure>
     </div>
