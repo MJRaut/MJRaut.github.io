@@ -89,3 +89,69 @@ form.addEventListener('submit', event => {
   // Connect a form service here for a live business.
   $('#done').textContent = 'All filled in correctly. Pocket Weather is a concept brand, so no booking was sent.';
 });
+
+/* Gift cards
+   This site ships with a demo checkout. To take real payments, create one payment
+   link per amount in the business's own Stripe or Razorpay account and paste them here.
+   Payment links are public. Never put a secret key in this file. */
+const paymentLinks = { 15: '', 25: '', 50: '', 100: '' };
+const gift = $('#giftForm'), checkout = $('#checkout');
+
+function updateGift() {
+  const sum = `$${gift.amount.value}`;
+  $('#cardSum').textContent = sum;
+  $('#payBtn').textContent = `Pay ${sum}`;
+  $('#cardTo').textContent = gift.to.value.trim() ? `For ${gift.to.value.trim()}` : 'For someone nice';
+}
+gift.addEventListener('input', updateGift);
+updateGift();
+
+gift.addEventListener('submit', event => {
+  event.preventDefault();
+  $('#giftDone').textContent = '';
+  const problems = {
+    to: gift.to.value.trim() ? '' : 'Add the name to print on the card.',
+    mail: /^\S+@\S+\.\S+$/.test(gift.mail.value.trim()) ? '' : 'Add an email address like name@example.com.',
+  };
+  for (const [name, text] of Object.entries(problems)) {
+    $(`#${name}-e`).textContent = text;
+    gift.elements[name].setAttribute('aria-invalid', Boolean(text));
+    gift.elements[name].setAttribute('aria-describedby', `${name}-e`);
+  }
+  const first = Object.keys(problems).find(name => problems[name]);
+  if (first) return gift.elements[first].focus();
+
+  const link = paymentLinks[gift.amount.value];
+  if (link) return location.assign(link);
+  $('#coTitle').textContent = `Pay $${gift.amount.value}`;
+  $('#coFor').textContent = `Gift card for ${gift.to.value.trim()}`;
+  $('#coErr').textContent = '';
+  checkout.showModal();
+});
+
+checkout.addEventListener('click', async event => {
+  const button = event.target.closest('[data-pay]');
+  if (!button) return;
+  if (button.dataset.pay === 'cancel') return checkout.close();
+  const buttons = $$('button', checkout), label = button.textContent;
+  $('#coErr').textContent = '';
+  buttons.forEach(b => { b.disabled = true; }); // stops a double click paying twice
+  button.textContent = 'Checking…';
+  await new Promise(done => setTimeout(done, 900));
+  buttons.forEach(b => { b.disabled = false; });
+  button.textContent = label;
+  if (!checkout.open) return; // closed with Escape while checking
+  if (button.dataset.pay === 'fail') {
+    $('#coErr').textContent = 'The card was declined and nothing was charged. Try again or use another card.';
+    return button.focus();
+  }
+  const sum = gift.amount.value, name = gift.to.value.trim();
+  checkout.close('paid');
+  gift.reset();
+  updateGift();
+  $('#giftDone').textContent = `Demo payment of $${sum} for ${name} worked. No money moved and no gift card was sent.`;
+});
+checkout.addEventListener('close', () => {
+  if (checkout.returnValue !== 'paid') $('#giftDone').textContent = 'Payment cancelled. Your details are still here.';
+  checkout.returnValue = '';
+});
