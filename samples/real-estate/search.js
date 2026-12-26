@@ -10,12 +10,10 @@ function toggleSaved(id) {
   try { localStorage.setItem('saved-homes', JSON.stringify(saved)); } catch { /* storage is off */ }
 }
 
-/* The street */
-let x = 42;
-street.innerHTML = `<rect y="400" width="1680" height="30" fill="#17263a"/>` + HOMES.map(h => {
-  const at = x; x += h.look.w + 13;
-  const top = h.look.floors * 78 + 14;
-  return `<g class="plot" data-id="${h.id}" transform="translate(${at} 400)" tabindex="0" role="button" aria-label="${h.name}, ${money(h.price)}, ${h.beds} bedrooms"><rect class="hit" x="-6" y="${-top - 90}" width="${h.look.w + 12}" height="${top + 90}"/>${drawHouse(h.look)}<g class="sign" transform="translate(${h.look.w / 2} -20)"><rect x="-56" y="-24" width="112" height="36" rx="4"/><text text-anchor="middle" y="1">${money(h.price)}</text></g></g>`;
+/* The street: one picture with a button over each home */
+street.innerHTML = '<image href="images/street.webp" width="2400" height="720"/>' + HOMES.map(h => {
+  const [x, y, w, ht] = h.plot;
+  return `<g class="plot" data-id="${h.id}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${h.name}, ${money(h.price)}, ${h.beds} bedrooms"><path class="hit" d="${h.shape}"/><g class="sign" transform="translate(${w / 2} ${ht - 40})"><rect x="-80" y="-36" width="160" height="54" rx="5"/><text text-anchor="middle" y="2">${money(h.price)}</text></g></g>`;
 }).join('');
 street.addEventListener('click', e => { const g = e.target.closest('.plot'); if (g) openHome(g.dataset.id); });
 street.addEventListener('keydown', e => {
@@ -39,7 +37,7 @@ function render() {
 function card(h) {
   const isSaved = saved.includes(h.id);
   return `<article class="home">
-    <button class="pic" type="button" data-open="${h.id}" aria-label="See ${h.name}"><svg viewBox="-70 -360 ${h.look.w + 140} 372" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="-900" width="2400" height="12" fill="#17263a"/>${h.garden ? tree(-38, .9) : ''}${drawHouse(h.look)}</svg></button>
+    <button class="pic" type="button" data-open="${h.id}" aria-label="See ${h.name}"><img src="${photo(h)}" width="1200" height="900" alt="" loading="lazy"></button>
     <div class="facts"><p class="price">${money(h.price)}</p><h3>${h.name}</h3>
     <p>${h.beds} bed, ${h.baths} bath, ${h.size.toLocaleString('en-US')} sq ft${h.garden ? ', garden' : ''}</p>
     <div class="acts"><button type="button" class="link" data-open="${h.id}">See this home</button><button type="button" class="link" data-save="${h.id}" aria-pressed="${isSaved}">${isSaved ? 'Saved' : 'Save'}</button></div></div></article>`;
@@ -75,7 +73,7 @@ function plan(h) {
 function openHome(id) {
   const h = HOMES.find(h => h.id === id);
   dialog.innerHTML = `<button type="button" class="close" data-close>Close</button>
-    <div class="d-pic"><svg viewBox="-120 -360 ${h.look.w + 240} 372" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="-1500" width="4000" height="12" fill="#17263a"/>${h.garden ? tree(-70) + tree(h.look.w + 60, .8) : ''}${drawHouse(h.look)}</svg></div>
+    <div class="d-pic"><img src="${photo(h)}" width="1200" height="900" alt="${h.name} seen from the street"></div>
     <div class="d-body"><h2 id="dTitle">${h.name}</h2><p class="price">${money(h.price)}</p>
       <p>${h.beds} bed, ${h.baths} bath, ${h.size.toLocaleString('en-US')} sq ft${h.garden ? ', garden' : ''}</p><p class="desc">${h.text}</p>
       <a class="btn" href="contact.html?about=viewing&home=${h.id}">Arrange a viewing</a></div>
