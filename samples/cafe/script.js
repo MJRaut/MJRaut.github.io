@@ -16,8 +16,8 @@ function setWeather(weather) {
   $('#pickWhy').textContent = why;
   $$('#items li').forEach(li => li.classList.toggle('today', $('h3', li).textContent === name));
 }
-$$('.picker input').forEach(input => input.addEventListener('change', () => setWeather(input.value)));
-setWeather($('.picker input:checked').value);
+$$('.hero .picker input').forEach(input => input.addEventListener('change', () => setWeather(input.value)));
+setWeather($('.hero .picker input:checked').value);
 
 /* Menu filters */
 let category = 'all';
@@ -103,7 +103,11 @@ function updateGift() {
   $('#payBtn').textContent = `Pay ${sum}`;
   $('#cardTo').textContent = gift.to.value.trim() ? `For ${gift.to.value.trim()}` : 'For someone nice';
 }
-gift.addEventListener('input', updateGift);
+gift.addEventListener('input', event => {
+  updateGift();
+  const error = $(`#${event.target.name}-e`);
+  if (error) { error.textContent = ''; event.target.removeAttribute('aria-invalid'); }
+});
 updateGift();
 
 gift.addEventListener('submit', event => {
